@@ -10,7 +10,7 @@
 | Technology | GlobalFoundries GF180MCU Variant D (180 nm, 3.3 V CMOS, 5LM, MIM-B 2.0 fF/µm²) |
 | Project Tile Area | `605 µm × 1110 µm` (`PR_bndry` layer `0/0` rectangle at `(0, 0)` to `(605, 1110)`) |
 | Final Handoff GDS | [`layout/sar_adc/sar_adc_top.gds`](../layout/sar_adc/sar_adc_top.gds) (top cell `sar_adc_top`) |
-| Final GDS SHA-256 | `3550d5f6b3e3190cd88826e0e46f73633b7b2e1166a90551d8dfef161129393e` |
+| Final GDS SHA-256 | `d14878baea6a1713d691c7174ba214e97fba5ee490c9d9ca7c098dde07f6bfad` |
 | CDL Netlist | [`cdl/sar_adc_top.spice`](../cdl/sar_adc_top.spice) |
 
 ### Pin Plan (`info.yaml` Order)
@@ -42,7 +42,7 @@ The converter uses an internal self-timed domino loop and does not require an ex
 
 1. Track and Reset Phase (`start = 3.3 V`):
    - `start` passes through two internal inverters (`x_inv_se1 -> x_inv_se2`) to assert `sample_en = 3.3 V` and close the bootstrapped sample-and-hold (S/H) switch (`C_hold = 380 fF`, extracted PEX tracking time constant $\tau = 166.1\text{ ps}$, $6.24\tau = 1.04\text{ ns}$).
-   - At the same time, `rst_n_int = 0 V` clears the 8-bit shift register and SAR data registers, sets `dac_in[7:0] = 0`, and discharges the capacitive DAC (CDAC) common bottom plate on `Metal4` (`vdac = 0 V`).
+   - At the same time, `rst_n_int = 0 V` clears the 8-bit shift register and SAR data registers, sets `dac_in[7:0] = 0`, and discharges the capacitive DAC (CDAC) common top plate on `Metal5` (`vdac = 0 V`).
    - Required `start` pulse width ($T_{\text{samp}}$): 15.0 ns nominal ($\ge 10\text{ ns}$ minimum) to propagate through the internal delay chain (`async_start_delay`, 8.5 ns to 12.0 ns) and settle `C_hold` to within 0.0025 mV (14.5× margin below 0.5 LSB).
 2. Asynchronous Conversion Phase (`start = 0 V`, triggered on the `start` falling edge):
    - The falling edge of `start` opens the S/H switch, releases internal reset, and starts the StrongARM comparator (`strongarm_comp`) for MSB (`dout[7]`) evaluation.

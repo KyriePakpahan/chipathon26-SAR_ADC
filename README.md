@@ -60,7 +60,7 @@ All dynamic, static-linearity, and PVT metrics below come from flat C-only post-
 | Project configuration | [`info.yaml`](info.yaml) | Chipathon 2026 metadata, 14-pin `A49_BV` pad mapping, and sign-off flags |
 | Export control certification | [`documents/Export_Control_GF_Rev2.docx`](documents/Export_Control_GF_Rev2.docx) | Completed GlobalFoundries Export Control form (`EAR99`, HTS `8542.39.0030`) |
 | Silicon bring-up and test plan | [`docs/TEST_PLAN.md`](docs/TEST_PLAN.md) | Pinout, timing protocol, PCB filtering, lab instruments, and pass criteria |
-| Final handoff GDSII | [`layout/sar_adc/sar_adc_top.gds`](layout/sar_adc/sar_adc_top.gds) | Top-level layout (`605 µm × 1110 µm`, 97 DEF `v8-8` ports, SHA-256 `3550d5f6b3e3190cd88826e0e46f73633b7b2e1166a90551d8dfef161129393e`) |
+| Final handoff GDSII | [`layout/sar_adc/sar_adc_top.gds`](layout/sar_adc/sar_adc_top.gds) | Top-level layout (`605 µm × 1110 µm`, 97 DEF `v8-8` ports, SHA-256 `d14878baea6a1713d691c7174ba214e97fba5ee490c9d9ca7c098dde07f6bfad`) |
 
 ---
 
